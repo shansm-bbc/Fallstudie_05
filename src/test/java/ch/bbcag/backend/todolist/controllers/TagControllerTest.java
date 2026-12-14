@@ -22,13 +22,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(controllers = TagController.class)
 @AutoConfigureMockMvc(addFilters = false)
 public class TagControllerTest {
+
     @Autowired
     private MockMvc mockMvc;
+
     @MockitoBean
     private TagService tagService;
 
     @Test
     public void checkPost_whenValidNewItem_thenIsCreated() throws Exception {
+
         Tag tag = new Tag();
         tag.setId(1L);
         tag.setName("Test");
